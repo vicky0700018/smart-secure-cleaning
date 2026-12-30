@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Frontend-only demo: no server functions, API routes, database or Lovable Cloud. Why: the user required mock data with React state and localStorage only.
+- All editable content lives in one store (`src/lib/site-store.tsx`, defaults in `src/lib/site-data.ts`); pages read it with `useSite()` and never hard-code business details. Why: the admin panel must be able to change everything shown.
+- Public pages wrap their content in `SiteLayout`; admin routes do not. Why: `/` must stay in `src/routes/index.tsx`, so no pathless layout owns the home page.
+- Site images are files in `public/images/` referenced as `/images/<name>.webp` and rendered through `SmartImage` (built-in fallback). Why: the user wants static, deployment-safe image paths.
+- Add no new npm packages. Why: the user limited the stack to React, Vite and Tailwind.

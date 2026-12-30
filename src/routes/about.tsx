@@ -50,12 +50,17 @@ function AboutPage() {
       <section className="bg-background py-16 sm:py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeading align="left" eyebrow="Company Introduction" title={settings.businessName} />
+            <SectionHeading
+              align="left"
+              eyebrow="Company Introduction"
+              title={settings.businessName}
+            />
             <p className="mt-5 leading-relaxed text-muted-foreground">{about.intro}</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">{settings.description}</p>
             {settings.serviceArea ? (
               <p className="mt-4 text-sm font-semibold text-primary">
-                Service area: <span className="font-medium text-muted-foreground">{settings.serviceArea}</span>
+                Service area:{" "}
+                <span className="font-medium text-muted-foreground">{settings.serviceArea}</span>
               </p>
             ) : null}
             <div className="mt-7 flex flex-wrap gap-3">
@@ -68,7 +73,11 @@ function AboutPage() {
             </div>
           </div>
           <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-            <SmartImage src={about.image} alt="SMART & SECURE housekeeping team" className="size-full object-cover" />
+            <SmartImage
+              src={about.image}
+              alt="SMART & SECURE housekeeping team"
+              className="size-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -78,7 +87,10 @@ function AboutPage() {
           <SectionHeading eyebrow="What Drives Us" title="Mission, Vision & Philosophy" />
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {pillars.map((pillar) => (
-              <div key={pillar.title} className="rounded-2xl border border-border bg-card p-7 shadow-card">
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-border bg-card p-7 shadow-card"
+              >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                   <pillar.icon className="size-6" />
                 </span>
@@ -93,7 +105,11 @@ function AboutPage() {
       <section className="bg-background py-16 sm:py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div className="aspect-[4/3] overflow-hidden rounded-3xl shadow-lift lg:order-1">
-            <SmartImage src={about.teamImage} alt="Housekeeping supervisor with cleaning staff" className="size-full object-cover" />
+            <SmartImage
+              src={about.teamImage}
+              alt="Housekeeping supervisor with cleaning staff"
+              className="size-full object-cover"
+            />
           </div>
           <div className="grid gap-8">
             <div className="flex gap-4">

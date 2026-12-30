@@ -76,16 +76,20 @@ export function PageHero({
         priority
         className="absolute inset-0 -z-20 size-full object-cover"
       />
+      <div className="absolute inset-0 -z-10 bg-primary/50 sm:bg-transparent" />
       <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-      <div className="container-x py-16 sm:py-20 lg:py-24">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-primary-foreground/75">
+      <div className="container-x py-14 sm:py-20 lg:py-24">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-sm text-primary-foreground/75"
+        >
           <Link to="/" className="hover:text-sky">
             Home
           </Link>
           <ChevronRight className="size-4" />
           <span className="font-semibold text-sky">{crumb}</span>
         </nav>
-        <h1 className="mt-4 max-w-3xl text-4xl font-extrabold text-primary-foreground sm:text-5xl">
+        <h1 className="mt-4 max-w-3xl text-3xl font-extrabold text-primary-foreground sm:text-5xl">
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
@@ -97,7 +101,13 @@ export function PageHero({
   );
 }
 
-export function ServiceCard({ service, detailed = false }: { service: Service; detailed?: boolean }) {
+export function ServiceCard({
+  service,
+  detailed = false,
+}: {
+  service: Service;
+  detailed?: boolean;
+}) {
   const { state } = useSite();
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
@@ -170,7 +180,9 @@ export function PackageCard({ pkg }: { pkg: CleaningPackage }) {
             Indicative demo price. Final quote is confirmed after enquiry.
           </p>
         </div>
-        <p className="mt-5 text-xs font-bold tracking-wider text-primary uppercase">Included services</p>
+        <p className="mt-5 text-xs font-bold tracking-wider text-primary uppercase">
+          Included services
+        </p>
         <ul className="mt-3 space-y-2">
           {pkg.includes.map((item) => (
             <li key={item} className="flex gap-2 text-sm text-foreground/85">
@@ -179,10 +191,17 @@ export function PackageCard({ pkg }: { pkg: CleaningPackage }) {
           ))}
         </ul>
         <div className="mt-auto flex flex-wrap gap-2 pt-6">
-          <Link to="/contact" search={{ service: pkg.name }} className={btn({ className: "flex-1" })}>
+          <Link
+            to="/contact"
+            search={{ service: pkg.name }}
+            className={btn({ className: "flex-1" })}
+          >
             Enquiry Now
           </Link>
-          <a href={telHref(state.settings.phone1)} className={btn({ variant: "outline", className: "flex-1" })}>
+          <a
+            href={telHref(state.settings.phone1)}
+            className={btn({ variant: "outline", className: "flex-1" })}
+          >
             <Phone /> Call Now
           </a>
         </div>
@@ -219,7 +238,10 @@ export function Testimonials() {
                 {[1, 2, 3, 4, 5].map((n) => (
                   <Star
                     key={n}
-                    className={cn("size-4", n <= t.rating ? "fill-warning text-warning" : "text-border")}
+                    className={cn(
+                      "size-4",
+                      n <= t.rating ? "fill-warning text-warning" : "text-border",
+                    )}
                   />
                 ))}
               </div>

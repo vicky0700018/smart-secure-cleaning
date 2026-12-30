@@ -44,7 +44,10 @@ export const Route = createFileRoute("/admin/dashboard")({
       { name: "description", content: "Demo admin dashboard for the SMART & SECURE website." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Admin Dashboard | SMART & SECURE" },
-      { property: "og:description", content: "Demo admin dashboard for the SMART & SECURE website." },
+      {
+        property: "og:description",
+        content: "Demo admin dashboard for the SMART & SECURE website.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -83,15 +86,28 @@ function AdminDashboardPage() {
       <aside className="bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
         <div className="flex items-center justify-between gap-3 px-4 py-4 lg:px-5 lg:py-6">
           <Logo name={state.settings.shortName} onDark />
-          <button
-            type="button"
-            onClick={logout}
-            className="inline-flex items-center gap-1.5 rounded-full border border-sidebar-border px-3 py-1.5 text-xs font-semibold hover:bg-sidebar-accent lg:hidden"
-          >
-            <LogOut className="size-3.5" /> Logout
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href="/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-sidebar-border px-3 py-1.5 text-xs font-semibold hover:bg-sidebar-accent"
+            >
+              <ExternalLink className="size-3.5" /> View site
+            </a>
+            <button
+              type="button"
+              onClick={logout}
+              className="inline-flex items-center gap-1.5 rounded-full border border-sidebar-border px-3 py-1.5 text-xs font-semibold hover:bg-sidebar-accent"
+            >
+              <LogOut className="size-3.5" /> Logout
+            </button>
+          </div>
         </div>
-        <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0">
+        <nav
+          aria-label="Admin sections"
+          className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0"
+        >
           {TABS.map((t) => (
             <Link
               key={t.id}
@@ -136,7 +152,8 @@ function AdminDashboardPage() {
 
       <main className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <p className="mb-6 rounded-xl border border-sky/40 bg-accent px-4 py-2.5 text-xs font-medium text-accent-foreground">
-          Demo admin panel: changes are saved in this browser only and appear on the website immediately.
+          Demo admin panel: changes are saved in this browser only and appear on the website
+          immediately.
         </p>
         {active === "overview" ? <OverviewPanel /> : null}
         {active === "content" ? <ContentPanel /> : null}

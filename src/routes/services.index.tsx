@@ -33,7 +33,10 @@ function ServicesPage() {
   const { state } = useSite();
   const { settings, services, serviceCategories } = state;
   const [category, setCategory] = useState("All");
-  const categories = ["All", ...serviceCategories.filter((c) => services.some((s) => s.category === c))];
+  const categories = [
+    "All",
+    ...serviceCategories.filter((c) => services.some((s) => s.category === c)),
+  ];
   const visible = category === "All" ? services : services.filter((s) => s.category === category);
 
   return (
@@ -54,7 +57,11 @@ function ServicesPage() {
 
       <section className="bg-secondary py-14 sm:py-20">
         <div className="container-x">
-          <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Service category">
+          <div
+            className="flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Service category"
+          >
             {categories.map((c) => (
               <button
                 key={c}
@@ -78,7 +85,9 @@ function ServicesPage() {
             ))}
           </div>
           {visible.length === 0 ? (
-            <p className="mt-10 text-center text-muted-foreground">No services in this category yet.</p>
+            <p className="mt-10 text-center text-muted-foreground">
+              No services in this category yet.
+            </p>
           ) : null}
         </div>
       </section>

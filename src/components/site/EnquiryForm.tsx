@@ -67,14 +67,21 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
 
   if (sent) {
     return (
-      <div role="status" className="rounded-2xl border border-success/30 bg-success/10 p-8 text-center">
+      <div
+        role="status"
+        className="rounded-2xl border border-success/30 bg-success/10 p-8 text-center"
+      >
         <CheckCircle2 className="mx-auto size-12 text-success" />
         <h3 className="mt-4 text-xl font-bold text-primary">Enquiry submitted successfully</h3>
         <p className="mt-2 text-sm text-muted-foreground">
           Thank you. This is a demo submission: your enquiry is saved in this browser and appears in
           the admin panel. For a quick response, please call or WhatsApp us.
         </p>
-        <button type="button" onClick={() => setSent(false)} className={btn({ variant: "outline", className: "mt-6" })}>
+        <button
+          type="button"
+          onClick={() => setSent(false)}
+          className={btn({ variant: "outline", className: "mt-6" })}
+        >
           Send another enquiry
         </button>
       </div>
@@ -95,7 +102,9 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
             placeholder="Your full name"
             aria-invalid={Boolean(errors["name"])}
           />
-          {errors["name"] ? <p className="text-xs font-medium text-destructive">{errors["name"]}</p> : null}
+          {errors["name"] ? (
+            <p className="text-xs font-medium text-destructive">{errors["name"]}</p>
+          ) : null}
         </div>
         <div className="grid gap-2">
           <Label htmlFor="enq-mobile">Mobile number</Label>
@@ -143,7 +152,10 @@ export function EnquiryForm({ defaultService }: { defaultService?: string }) {
           placeholder="Tell us about your home or office and preferred date"
         />
       </div>
-      <button type="submit" className={btn({ size: "lg", className: "w-full sm:w-auto sm:justify-self-start" })}>
+      <button
+        type="submit"
+        className={btn({ size: "lg", className: "w-full sm:w-auto sm:justify-self-start" })}
+      >
         <Send /> Send Enquiry
       </button>
     </form>

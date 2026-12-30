@@ -52,7 +52,9 @@ function PackagesPage() {
             ))}
           </div>
           {packages.length === 0 ? (
-            <p className="mt-10 text-center text-muted-foreground">Packages will be available soon.</p>
+            <p className="mt-10 text-center text-muted-foreground">
+              Packages will be available soon.
+            </p>
           ) : null}
         </div>
       </section>

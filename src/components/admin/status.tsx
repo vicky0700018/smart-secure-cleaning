@@ -16,7 +16,9 @@ const STATUS_BADGE: Record<EnquiryStatus, string> = {
 
 export function StatusBadge({ status }: { status: EnquiryStatus }) {
   return (
-    <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap ${STATUS_BADGE[status]}`}>
+    <span
+      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap ${STATUS_BADGE[status]}`}
+    >
       {status}
     </span>
   );

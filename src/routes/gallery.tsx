@@ -30,7 +30,8 @@ function GalleryPage() {
   const { state } = useSite();
   const [category, setCategory] = useState("All");
   const [activeId, setActiveId] = useState<string | null>(null);
-  const items = category === "All" ? state.gallery : state.gallery.filter((g) => g.category === category);
+  const items =
+    category === "All" ? state.gallery : state.gallery.filter((g) => g.category === category);
   const activeIndex = items.findIndex((g) => g.id === activeId);
   const active = activeIndex >= 0 ? items[activeIndex] : undefined;
 
@@ -65,7 +66,11 @@ function GalleryPage() {
       />
       <section className="bg-secondary py-14 sm:py-20">
         <div className="container-x">
-          <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Gallery category">
+          <div
+            className="flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Gallery category"
+          >
             {["All", ...GALLERY_CATEGORIES].map((c) => (
               <button
                 key={c}
@@ -84,7 +89,10 @@ function GalleryPage() {
             ))}
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4" data-testid="gallery-grid">
+          <div
+            className="mt-10 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            data-testid="gallery-grid"
+          >
             {items.map((item) => (
               <button
                 key={item.id}
@@ -99,8 +107,12 @@ function GalleryPage() {
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-primary/90 via-primary/10 to-transparent p-3 opacity-100 transition-opacity sm:p-4">
-                  <span className="text-[11px] font-bold tracking-wider text-sky uppercase">{item.category}</span>
-                  <span className="text-sm font-semibold text-primary-foreground">{item.title}</span>
+                  <span className="text-[11px] font-bold tracking-wider text-sky uppercase">
+                    {item.category}
+                  </span>
+                  <span className="line-clamp-2 text-sm font-semibold text-primary-foreground">
+                    {item.title}
+                  </span>
                 </span>
                 <span className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-background/90 text-brand opacity-0 transition-opacity group-hover:opacity-100">
                   <ZoomIn className="size-4" />
@@ -109,7 +121,9 @@ function GalleryPage() {
             ))}
           </div>
           {items.length === 0 ? (
-            <p className="mt-10 text-center text-muted-foreground">No images in this category yet.</p>
+            <p className="mt-10 text-center text-muted-foreground">
+              No images in this category yet.
+            </p>
           ) : null}
           <p className="mt-8 text-center text-xs text-muted-foreground">
             Images are representative photographs used for this demonstration website.

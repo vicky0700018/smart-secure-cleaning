@@ -26,28 +26,38 @@ export function SiteHeader() {
         <div className="container-x flex h-9 items-center justify-between text-xs">
           <span className="font-deva text-sm text-sky">{settings.heroHeadline}</span>
           <span className="flex items-center gap-5">
-            <a href={telHref(settings.phone1)} className="flex items-center gap-1.5 hover:text-sky">
-              <Phone className="size-3.5" /> {settings.phone1}
-            </a>
-            <a href={telHref(settings.phone2)} className="flex items-center gap-1.5 hover:text-sky">
-              <Phone className="size-3.5" /> {settings.phone2}
-            </a>
+            {settings.phone1 ? (
+              <a
+                href={telHref(settings.phone1)}
+                className="flex items-center gap-1.5 hover:text-sky"
+              >
+                <Phone className="size-3.5" /> {settings.phone1}
+              </a>
+            ) : null}
+            {settings.phone2 ? (
+              <a
+                href={telHref(settings.phone2)}
+                className="flex items-center gap-1.5 hover:text-sky"
+              >
+                <Phone className="size-3.5" /> {settings.phone2}
+              </a>
+            ) : null}
           </span>
         </div>
       </div>
 
-      <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
+      <div className="container-x flex h-16 items-center justify-between gap-3 sm:h-[4.5rem] sm:gap-4">
         <Link to="/" className="min-w-0" aria-label={`${settings.businessName} home`}>
           <Logo name={settings.shortName} />
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Main">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className="rounded-full px-3.5 py-2 text-sm font-semibold text-foreground/75 transition-colors hover:bg-accent hover:text-primary"
+              className="rounded-full px-2.5 py-2 text-[13px] font-semibold whitespace-nowrap text-foreground/75 transition-colors hover:bg-accent hover:text-primary xl:px-3.5 xl:text-sm"
               activeProps={{ className: "bg-accent text-brand", "aria-current": "page" }}
             >
               {item.label}
@@ -58,11 +68,21 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={telHref(settings.phone1)}
-            className={btn({ variant: "outline", className: "hidden sm:inline-flex" })}
+            className={btn({
+              variant: "outline",
+              size: "sm",
+              className: "hidden sm:inline-flex xl:h-11 xl:px-5 xl:text-sm",
+            })}
           >
             <Phone /> {settings.phone1}
           </a>
-          <Link to="/contact" className={btn({ className: "hidden md:inline-flex" })}>
+          <Link
+            to="/contact"
+            className={btn({
+              size: "sm",
+              className: "hidden md:inline-flex xl:h-11 xl:px-5 xl:text-sm",
+            })}
+          >
             Enquiry
           </Link>
           <button
@@ -71,7 +91,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-border text-primary transition-colors hover:bg-accent xl:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-primary transition-colors hover:bg-accent sm:size-11 lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -79,7 +99,10 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="border-t border-border bg-background xl:hidden">
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
+        >
           <nav className="container-x flex flex-col gap-1 py-4" aria-label="Mobile">
             {NAV_ITEMS.map((item) => (
               <Link
@@ -93,12 +116,12 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
               <a href={telHref(settings.phone1)} className={btn({ variant: "outline" })}>
-                <Phone /> Call Now
+                <Phone /> Call {settings.phone1}
               </a>
               <Link to="/contact" onClick={() => setOpen(false)} className={btn()}>
-                Enquiry
+                Enquiry Now
               </Link>
             </div>
           </nav>

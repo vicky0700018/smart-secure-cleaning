@@ -51,16 +51,26 @@ export function SiteFooter() {
         <div>
           <h2 className="text-sm font-bold tracking-wider uppercase">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm text-primary-foreground/80">
-            <li>
-              <a href={telHref(settings.phone1)} className="flex items-center gap-2.5 hover:text-sky">
-                <Phone className="size-4 shrink-0 text-sky" /> {settings.phone1}
-              </a>
-            </li>
-            <li>
-              <a href={telHref(settings.phone2)} className="flex items-center gap-2.5 hover:text-sky">
-                <Phone className="size-4 shrink-0 text-sky" /> {settings.phone2}
-              </a>
-            </li>
+            {settings.phone1 ? (
+              <li>
+                <a
+                  href={telHref(settings.phone1)}
+                  className="flex items-center gap-2.5 hover:text-sky"
+                >
+                  <Phone className="size-4 shrink-0 text-sky" /> {settings.phone1}
+                </a>
+              </li>
+            ) : null}
+            {settings.phone2 ? (
+              <li>
+                <a
+                  href={telHref(settings.phone2)}
+                  className="flex items-center gap-2.5 hover:text-sky"
+                >
+                  <Phone className="size-4 shrink-0 text-sky" /> {settings.phone2}
+                </a>
+              </li>
+            ) : null}
             <li>
               <a
                 href={waHref(settings.phone1)}
@@ -73,7 +83,10 @@ export function SiteFooter() {
             </li>
             {settings.email ? (
               <li>
-                <a href={`mailto:${settings.email}`} className="flex items-center gap-2.5 hover:text-sky">
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="flex items-center gap-2.5 hover:text-sky"
+                >
                   <Mail className="size-4 shrink-0 text-sky" />
                   <span className="min-w-0 break-all">{settings.email}</span>
                 </a>
@@ -89,7 +102,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-primary-foreground/15">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-center text-xs text-primary-foreground/70 md:flex-row md:text-left">
+        <div className="container-x flex flex-col items-center justify-between gap-3 pt-5 pb-20 text-center text-xs text-primary-foreground/70 md:flex-row md:py-6 md:pr-24 md:text-left">
           <p>
             © {new Date().getFullYear()} {settings.businessName}. All rights reserved.
           </p>

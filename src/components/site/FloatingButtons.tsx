@@ -22,7 +22,7 @@ function FloatingLink({
       href={href}
       aria-label={label}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className={`group relative flex size-12 items-center justify-center rounded-full shadow-lift ring-2 ring-background transition-transform duration-200 hover:scale-110 sm:size-14 ${className}`}
+      className={`group relative flex size-11 items-center justify-center rounded-full shadow-lift ring-2 ring-background transition-transform duration-200 hover:scale-110 sm:size-13 ${className}`}
     >
       {children}
       <span

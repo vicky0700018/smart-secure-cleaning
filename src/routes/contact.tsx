@@ -22,7 +22,10 @@ export const Route = createFileRoute("/contact")({
           "Contact SMART & SECURE House Keeping Services. Call 8796509631 or 8857940595, message us on WhatsApp or send a cleaning enquiry.",
       },
       { property: "og:title", content: "Contact SMART & SECURE House Keeping Services" },
-      { property: "og:description", content: "Call, WhatsApp or send an enquiry to book a cleaning service." },
+      {
+        property: "og:description",
+        content: "Call, WhatsApp or send an enquiry to book a cleaning service.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -61,7 +64,9 @@ function ContactPage() {
           <div className="grid content-start gap-5">
             <div className="rounded-3xl border border-border bg-card p-7 shadow-card">
               <h2 className="text-2xl font-extrabold text-primary">{settings.businessName}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{settings.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {settings.description}
+              </p>
 
               <ul className="mt-6 grid gap-4">
                 {[settings.phone1, settings.phone2].filter(Boolean).map((phone) => (
@@ -74,7 +79,9 @@ function ContactPage() {
                         <Phone className="size-5" />
                       </span>
                       <span>
-                        <span className="block text-xs font-semibold text-muted-foreground">Call us</span>
+                        <span className="block text-xs font-semibold text-muted-foreground">
+                          Call us
+                        </span>
                         <span className="block text-lg font-extrabold text-primary">{phone}</span>
                       </span>
                     </a>
@@ -91,8 +98,12 @@ function ContactPage() {
                       <WhatsAppIcon className="size-6" />
                     </span>
                     <span>
-                      <span className="block text-xs font-semibold text-muted-foreground">WhatsApp</span>
-                      <span className="block text-lg font-extrabold text-primary">Chat on {settings.phone1}</span>
+                      <span className="block text-xs font-semibold text-muted-foreground">
+                        WhatsApp
+                      </span>
+                      <span className="block text-lg font-extrabold text-primary">
+                        Chat on {settings.phone1}
+                      </span>
                     </span>
                   </a>
                 </li>
@@ -103,11 +114,16 @@ function ContactPage() {
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold text-muted-foreground">Email</span>
                     {settings.email ? (
-                      <a href={`mailto:${settings.email}`} className="block font-bold break-all text-primary hover:text-brand">
+                      <a
+                        href={`mailto:${settings.email}`}
+                        className="block font-bold break-all text-primary hover:text-brand"
+                      >
                         {settings.email}
                       </a>
                     ) : (
-                      <span className="block text-sm text-muted-foreground">Available on request by phone</span>
+                      <span className="block text-sm text-muted-foreground">
+                        Available on request by phone
+                      </span>
                     )}
                   </span>
                 </li>
@@ -116,8 +132,16 @@ function ContactPage() {
                     <MapPin className="size-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold text-muted-foreground">Business address</span>
-                    <span className={settings.address ? "block font-bold text-primary" : "block text-sm text-muted-foreground"}>
+                    <span className="block text-xs font-semibold text-muted-foreground">
+                      Business address
+                    </span>
+                    <span
+                      className={
+                        settings.address
+                          ? "block font-bold text-primary"
+                          : "block text-sm text-muted-foreground"
+                      }
+                    >
                       {settings.address || "Please call us for our office address"}
                     </span>
                     {settings.serviceArea ? (
@@ -146,7 +170,10 @@ function ContactPage() {
             <p className="mt-2 mb-7 text-sm text-muted-foreground">
               Share your details and the service you need. We will get back to you.
             </p>
-            <EnquiryForm key={service ?? "none"} {...(service ? { defaultService: service } : {})} />
+            <EnquiryForm
+              key={service ?? "none"}
+              {...(service ? { defaultService: service } : {})}
+            />
           </div>
         </div>
       </section>

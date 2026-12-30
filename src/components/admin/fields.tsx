@@ -43,7 +43,12 @@ export function TextField({
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} value={value} placeholder={placeholder ?? ""} onChange={(e) => onChange(e.target.value)} />
+      <Input
+        id={id}
+        value={value}
+        placeholder={placeholder ?? ""}
+        onChange={(e) => onChange(e.target.value)}
+      />
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
@@ -160,12 +165,26 @@ export function ImageField({
           <Input
             id={id}
             value={uploaded ? "" : value}
-            placeholder={uploaded ? "Uploaded image (saved in this browser)" : "/images/home-cleaning.webp"}
+            placeholder={
+              uploaded ? "Uploaded image (saved in this browser)" : "/images/home-cleaning.webp"
+            }
             onChange={(e) => onChange(e.target.value)}
           />
           <div className="flex flex-wrap gap-2">
-            <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={onFile} aria-label={`Upload ${label}`} />
-            <Button type="button" variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              onChange={onFile}
+              aria-label={`Upload ${label}`}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => fileRef.current?.click()}
+            >
               <Upload /> Upload image
             </Button>
             {uploaded ? (
@@ -175,7 +194,8 @@ export function ImageField({
             ) : null}
           </div>
           <p className="text-xs text-muted-foreground">
-            Type an image path from the website, or upload a photo. Uploads are stored in this browser for the demo.
+            Type an image path from the website, or upload a photo. Uploads are stored in this
+            browser for the demo.
           </p>
         </div>
       </div>
@@ -187,18 +207,29 @@ export function ConfirmDelete({ what, onConfirm }: { what: string; onConfirm: ()
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="ghost" size="icon" aria-label={`Delete ${what}`} className="text-destructive hover:bg-destructive/10 hover:text-destructive">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label={`Delete ${what}`}
+          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+        >
           <Trash2 />
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Delete “{what}”?</AlertDialogTitle>
-          <AlertDialogDescription>This removes it from the website. This cannot be undone.</AlertDialogDescription>
+          <AlertDialogDescription>
+            This removes it from the website. This cannot be undone.
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+          <AlertDialogAction
+            onClick={onConfirm}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          >
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -214,6 +245,7 @@ export function EditorDialog({
   description,
   onSave,
   saveLabel = "Save",
+  footerActions,
   children,
 }: {
   open: boolean;
@@ -222,11 +254,12 @@ export function EditorDialog({
   description: string;
   onSave?: () => void;
   saveLabel?: string;
+  footerActions?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => (next ? undefined : onClose())}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl sm:rounded-2xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
@@ -239,7 +272,8 @@ export function EditorDialog({
           }}
         >
           {children}
-          <DialogFooter>
+          <DialogFooter className="gap-2 sm:gap-0">
+            {footerActions}
             <Button type="button" variant="outline" onClick={onClose}>
               {onSave ? "Cancel" : "Close"}
             </Button>
@@ -251,7 +285,15 @@ export function EditorDialog({
   );
 }
 
-export function PanelHeader({ title, text, action }: { title: string; text: string; action?: ReactNode }) {
+export function PanelHeader({
+  title,
+  text,
+  action,
+}: {
+  title: string;
+  text: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>

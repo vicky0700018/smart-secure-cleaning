@@ -50,7 +50,12 @@ function AdminLoginPage() {
   return (
     <div className="grid min-h-screen bg-secondary lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-primary lg:block">
-        <SmartImage src="/images/about-team.webp" alt="" priority className="absolute inset-0 size-full object-cover" />
+        <SmartImage
+          src="/images/about-team.webp"
+          alt=""
+          priority
+          className="absolute inset-0 size-full object-cover"
+        />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative flex h-full flex-col justify-end p-12">
           <p className="font-deva text-3xl font-bold text-sky">स्वच्छ घर.. सुंदर घर!</p>
@@ -65,7 +70,10 @@ function AdminLoginPage() {
 
       <div className="flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+          >
             <ArrowLeft className="size-4" /> Back to website
           </Link>
           <div className="mt-5 rounded-3xl border border-border bg-card p-7 shadow-card sm:p-9">
@@ -73,7 +81,9 @@ function AdminLoginPage() {
               <LogoMark className="size-12" />
               <div>
                 <h1 className="text-2xl font-extrabold text-primary">Admin Login</h1>
-                <p className="text-sm text-muted-foreground">SMART &amp; SECURE House Keeping Services</p>
+                <p className="text-sm text-muted-foreground">
+                  SMART &amp; SECURE House Keeping Services
+                </p>
               </div>
             </div>
 
@@ -91,7 +101,9 @@ function AdminLoginPage() {
                     aria-invalid={Boolean(errors.username)}
                   />
                 </div>
-                {errors.username ? <p className="text-xs font-medium text-destructive">{errors.username}</p> : null}
+                {errors.username ? (
+                  <p className="text-xs font-medium text-destructive">{errors.username}</p>
+                ) : null}
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="admin-password">Password</Label>
@@ -115,10 +127,15 @@ function AdminLoginPage() {
                     {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </div>
-                {errors.password ? <p className="text-xs font-medium text-destructive">{errors.password}</p> : null}
+                {errors.password ? (
+                  <p className="text-xs font-medium text-destructive">{errors.password}</p>
+                ) : null}
               </div>
               {errors.form ? (
-                <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
+                <p
+                  role="alert"
+                  className="rounded-xl bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive"
+                >
                   {errors.form}
                 </p>
               ) : null}
@@ -128,7 +145,9 @@ function AdminLoginPage() {
             </form>
 
             <div className="mt-6 rounded-2xl border border-sky/40 bg-accent p-4">
-              <p className="text-xs font-bold tracking-wider text-brand uppercase">Demo Credentials</p>
+              <p className="text-xs font-bold tracking-wider text-brand uppercase">
+                Demo Credentials
+              </p>
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                 <dt className="text-muted-foreground">Username</dt>
                 <dd className="font-mono font-bold text-primary">{DEMO_ADMIN.username}</dd>
@@ -150,7 +169,8 @@ function AdminLoginPage() {
 
             <p className="mt-5 flex gap-2 text-xs leading-relaxed text-muted-foreground">
               <Info className="mt-0.5 size-4 shrink-0 text-brand" />
-              This is demonstration-only authentication that runs in your browser. It is not production-grade security.
+              This is demonstration-only authentication that runs in your browser. It is not
+              production-grade security.
             </p>
           </div>
         </div>

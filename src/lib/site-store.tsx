@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { toast } from "sonner";
 import { defaultState, type SiteState } from "./site-data";
 
@@ -59,7 +67,10 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const update = useCallback((fn: (prev: SiteState) => SiteState) => setState(fn), []);
   const reset = useCallback(() => setState(defaultState), []);
 
-  const value = useMemo(() => ({ state, hydrated, update, reset }), [state, hydrated, update, reset]);
+  const value = useMemo(
+    () => ({ state, hydrated, update, reset }),
+    [state, hydrated, update, reset],
+  );
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
 

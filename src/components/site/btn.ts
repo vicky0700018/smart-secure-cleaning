@@ -5,7 +5,8 @@ export const btn = cva(
   {
     variants: {
       variant: {
-        primary: "bg-brand text-brand-foreground shadow-soft hover:-translate-y-0.5 hover:bg-primary",
+        primary:
+          "bg-brand text-brand-foreground shadow-soft hover:-translate-y-0.5 hover:bg-primary",
         navy: "bg-primary text-primary-foreground shadow-soft hover:-translate-y-0.5 hover:bg-brand",
         sky: "bg-sky text-sky-foreground shadow-soft hover:-translate-y-0.5 hover:brightness-105",
         whatsapp:

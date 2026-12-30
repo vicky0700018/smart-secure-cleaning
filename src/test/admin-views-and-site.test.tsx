@@ -19,6 +19,7 @@ import { TestimonialsPanel } from "@/components/admin/TestimonialsPanel";
 import { EnquiriesPanel } from "@/components/admin/EnquiriesPanel";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { FloatingButtons } from "@/components/site/FloatingButtons";
+import { btn } from "@/components/site/btn";
 
 describe("All application routes", () => {
   const routes = [
@@ -232,5 +233,16 @@ describe("Public contact, floating buttons, and footer credit", () => {
       "href",
       "/admin/login",
     );
+  });
+
+  it("merges responsive display classes in btn() so mobile hidden buttons stay hidden", () => {
+    const classes = btn({
+      variant: "outline",
+      size: "sm",
+      className: "hidden sm:inline-flex",
+    }).split(/\s+/);
+    expect(classes).toContain("hidden");
+    expect(classes).toContain("sm:inline-flex");
+    expect(classes).not.toContain("inline-flex");
   });
 });

@@ -22,7 +22,7 @@ function FloatingLink({
       href={href}
       aria-label={label}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className={`group relative flex size-11 items-center justify-center rounded-full shadow-lift ring-2 ring-background transition-transform duration-200 hover:scale-110 sm:size-13 ${className}`}
+      className={`group relative flex size-10 items-center justify-center rounded-full shadow-lift ring-2 ring-background transition-transform duration-200 hover:scale-110 sm:size-13 ${className}`}
     >
       {children}
       <span
@@ -42,14 +42,14 @@ export function FloatingButtons() {
   const instagramUrl = settings.instagram.trim() || "https://www.instagram.com/";
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 flex flex-col gap-3 sm:right-6 sm:bottom-6">
+    <div className="fixed right-2.5 bottom-3 z-50 flex flex-col gap-2 sm:right-6 sm:bottom-6 sm:gap-3">
       <FloatingLink
         href={instagramUrl}
         label="Instagram"
         external
         className="bg-primary text-primary-foreground"
       >
-        <InstagramIcon className="size-6" />
+        <InstagramIcon className="size-5 sm:size-6" />
       </FloatingLink>
       <FloatingLink
         href={waHref(settings.phone1)}
@@ -57,14 +57,14 @@ export function FloatingButtons() {
         external
         className="bg-success text-success-foreground"
       >
-        <WhatsAppIcon className="size-7" />
+        <WhatsAppIcon className="size-5 sm:size-7" />
       </FloatingLink>
       <FloatingLink
         href={telHref(settings.phone1)}
         label="Call Now"
         className="bg-sky text-sky-foreground"
       >
-        <Phone className="size-6" />
+        <Phone className="size-5 sm:size-6" />
       </FloatingLink>
     </div>
   );

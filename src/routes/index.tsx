@@ -142,41 +142,53 @@ function HomePage() {
         />
         <div className="absolute inset-0 -z-10 bg-primary/55 sm:bg-transparent" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="container-x py-14 sm:py-24 lg:py-28">
+        <div className="container-x py-10 sm:py-24 lg:py-28">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-bold tracking-wider text-primary-foreground uppercase">
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-primary-foreground uppercase sm:px-4 sm:text-xs">
               <Sparkles className="size-3.5 text-sky" /> Home &amp; Commercial Cleaning
             </p>
-            <p className="mt-5 font-deva text-3xl leading-tight font-bold text-sky sm:mt-6 sm:text-5xl">
+            <p className="mt-4 font-deva text-3xl leading-tight font-bold text-sky sm:mt-6 sm:text-5xl">
               {settings.heroHeadline}
             </p>
-            <h1 className="mt-3 text-3xl leading-[1.12] font-extrabold text-primary-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="mt-2.5 text-3xl leading-[1.12] font-extrabold text-primary-foreground sm:mt-3 sm:text-5xl lg:text-6xl">
               {settings.heroHeading}
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/90 sm:mt-5 sm:text-lg">
+            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:mt-5 sm:text-lg">
               {settings.heroSubtitle}
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 flex flex-col items-start gap-2.5 pr-12 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:pr-0">
               <Link
                 to="/services"
-                className={btn({ variant: "sky", size: "lg", className: "w-full sm:w-auto" })}
+                className={btn({
+                  variant: "sky",
+                  size: "md",
+                  className: "sm:h-12 sm:px-7 sm:text-base",
+                })}
               >
                 Explore Our Services <ArrowRight />
               </Link>
               <Link
                 to="/contact"
-                className={btn({ variant: "white", size: "lg", className: "w-full sm:w-auto" })}
+                className={btn({
+                  variant: "white",
+                  size: "md",
+                  className: "sm:h-12 sm:px-7 sm:text-base",
+                })}
               >
                 Book a Cleaning Service
               </Link>
               <a
                 href={telHref(settings.phone1)}
-                className={btn({ variant: "light", size: "lg", className: "w-full sm:w-auto" })}
+                className={btn({
+                  variant: "light",
+                  size: "md",
+                  className: "sm:h-12 sm:px-7 sm:text-base",
+                })}
               >
                 <Phone /> Call Now
               </a>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-primary-foreground/85 sm:mt-10">
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 pr-12 text-xs font-medium text-primary-foreground/85 sm:mt-10 sm:gap-x-6 sm:pr-0 sm:text-sm">
               {["Trained staff", "One-day cleaning", "Homes & offices"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <Check className="size-4 text-sky" /> {item}
